@@ -1,0 +1,180 @@
+{
+  "scores": {
+    "C-001": {
+      "score": 35,
+      "regles": [
+        "2 preuve(s) d'une version antérieure inactive(s) pour la version 2",
+        "aucune source pour la version courante : plafond 35 (l'accord des IA n'est pas une preuve)"
+      ],
+      "diagnostic": "preuve_insuffisante",
+      "tranche": "non fiable"
+    },
+    "C-002": {
+      "score": 35,
+      "regles": [
+        "aucune source pour la version courante : plafond 35 (l'accord des IA n'est pas une preuve)"
+      ],
+      "diagnostic": "preuve_insuffisante",
+      "tranche": "non fiable"
+    },
+    "C-003": {
+      "score": null,
+      "premisses": 35,
+      "premisse_faible": "C-001",
+      "regles": [
+        "prémisse la plus faible C-001 : 35"
+      ],
+      "diagnostic": null,
+      "tranche": null
+    },
+    "C-004": {
+      "score": 35,
+      "regles": [
+        "2 preuve(s) d'une version antérieure inactive(s) pour la version 2",
+        "aucune source pour la version courante : plafond 35 (l'accord des IA n'est pas une preuve)"
+      ],
+      "diagnostic": "preuve_insuffisante",
+      "tranche": "non fiable"
+    },
+    "C-005": {
+      "score": 35,
+      "regles": [
+        "aucune source pour la version courante : plafond 35 (l'accord des IA n'est pas une preuve)"
+      ],
+      "diagnostic": "preuve_insuffisante",
+      "tranche": "non fiable"
+    },
+    "C-006": {
+      "score": null,
+      "premisses": 35,
+      "premisse_faible": "C-004",
+      "regles": [
+        "prémisse la plus faible C-004 : 35"
+      ],
+      "diagnostic": null,
+      "tranche": null
+    },
+    "C-007": {
+      "score": null,
+      "premisses": null,
+      "premisse_faible": null,
+      "regles": [
+        "aucune prémisse factuelle déclarée"
+      ],
+      "diagnostic": null,
+      "tranche": null
+    }
+  },
+  "global": {
+    "indice": 35,
+    "tranche": "non fiable",
+    "maillon_faible": {
+      "id": "C-001",
+      "score": 35
+    },
+    "reponse_principale": {
+      "indice": 35,
+      "tranche": "non fiable",
+      "maillon_faible": {
+        "id": "C-001",
+        "score": 35
+      },
+      "nb": 4,
+      "moyenne": 35,
+      "plafond": 55,
+      "ajoutees_par_la_synthese": []
+    },
+    "dossier": {
+      "indice": 35,
+      "tranche": "non fiable",
+      "maillon_faible": {
+        "id": "C-001",
+        "score": 35
+      },
+      "nb": 4,
+      "moyenne": 35,
+      "plafond": 55
+    },
+    "couverture": {
+      "verifiees": 0,
+      "total": 4,
+      "part": 0
+    },
+    "verifiabilite": {
+      "n": 2,
+      "total": 2,
+      "part": 100
+    },
+    "nb_porteuses_factuelles": 4,
+    "doublons_fusionnes": 0,
+    "desaccords_porteurs": [
+      "O-002",
+      "O-004",
+      "O-005"
+    ],
+    "explication": "moyenne des 4 affirmations factuelles de la réponse principale (35), plafonnée à maillon faible + 20 (55), arrondie à 5"
+  },
+  "objections": {
+    "O-001": "resolue",
+    "O-002": "rejetee_non_demontree",
+    "O-003": "resolue",
+    "O-004": "rejetee_non_demontree",
+    "O-005": "non_demontree"
+  },
+  "contributions": [
+    [
+      "C-001",
+      "fait",
+      "active",
+      2
+    ],
+    [
+      "C-002",
+      "fait",
+      "active",
+      1
+    ],
+    [
+      "C-003",
+      "recommandation",
+      "active",
+      1
+    ],
+    [
+      "C-004",
+      "fait",
+      "active",
+      2
+    ],
+    [
+      "C-005",
+      "fait",
+      "active",
+      1
+    ],
+    [
+      "C-006",
+      "recommandation",
+      "active",
+      1
+    ],
+    [
+      "C-007",
+      "hypothese",
+      "active",
+      1
+    ]
+  ],
+  "rejets": 0,
+  "appels": [
+    "analyse-1.claude:true",
+    "analyse-1.gpt:true",
+    "confrontation-1.claude:true",
+    "confrontation-1.gpt:true",
+    "reconstruction-1.claude:true",
+    "reconstruction-1.gpt:true",
+    "redteam-1.claude:true",
+    "synthese-1.gpt:true",
+    "audit-1.claude:true"
+  ]
+}

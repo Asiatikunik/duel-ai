@@ -1,0 +1,425 @@
+{
+  "version": "0.3.0-revue",
+  "agents": {
+    "claude": {
+      "label": "Claude (Claude Code, claude -p)",
+      "fournisseur": "Anthropic",
+      "adapter": "claude-cli",
+      "model": null,
+      "cout": "abonnement Claude existant (aucune clé API)",
+      "facturation": {
+        "mode": "abonnement"
+      },
+      "enabled": true,
+      "note": "Not distributed in this release: the adapter is a stub, it launches nothing and contacts no one."
+    },
+    "gpt": {
+      "label": "GPT (Codex CLI, codex exec)",
+      "fournisseur": "OpenAI",
+      "adapter": "codex-cli",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "cout": "quota de l'abonnement ChatGPT existant (aucune clé API)",
+      "facturation": {
+        "mode": "abonnement"
+      },
+      "enabled": true,
+      "note": "Not distributed in this release: the adapter is a stub, it launches nothing and contacts no one."
+    },
+    "perplexity": {
+      "label": "Perplexity (phase 2)",
+      "fournisseur": "Perplexity",
+      "adapter": "relais-manuel",
+      "service": "Perplexity",
+      "modeleDeclare": "perplexity-web",
+      "note": "Manual relay: you paste the prompt and the answer yourself. No automation of any third-party interface.",
+      "enabled": false
+    },
+    "recherche": {
+      "label": "Perplexity (API Agent, IA de recherche indépendante des modes normal et complexe)",
+      "fournisseur": "Perplexity",
+      "adapter": "perplexity-agent-api",
+      "model": "perplexity/sonar",
+      "cleEnv": "PERPLEXITY_API_KEY",
+      "maxOutputTokens": 3000,
+      "cout": "API payante à l'usage (aucune offre gratuite publiée) : budget FINOPS obligatoire",
+      "facturation": {
+        "mode": "api_payant",
+        "cout_max_par_appel_usd": 0.05
+      },
+      "note": "Not distributed in this release: the adapter is a stub, it launches nothing and contacts no one.",
+      "enabled": false
+    },
+    "recherche-locale": {
+      "label": "Modèle ouvert local (Ollama) + SearXNG auto-hébergé (3ᵉ IA gratuite, sans clé)",
+      "fournisseur": "Alibaba (Qwen, local)",
+      "famille": "qwen",
+      "adapter": "ollama-searxng",
+      "model": "qwen3:4b",
+      "ollamaUrl": "http://127.0.0.1:11434",
+      "searxUrl": "http://127.0.0.1:8888",
+      "nResultats": 5,
+      "numCtx": 8192,
+      "maxOutputTokens": 1500,
+      "cout": "0 € : calcul local (électricité), aucune clé ni compte ; recherche via SearXNG auto-hébergé",
+      "facturation": {
+        "mode": "credits_gratuits",
+        "local": true
+      },
+      "note": "Not distributed in this release: the adapter is a stub, it launches nothing and contacts no one.",
+      "enabled": false
+    }
+  },
+  "roles": {
+    "cadrage_critique": "gpt",
+    "analyse": [
+      "claude",
+      "gpt"
+    ],
+    "confrontation": [
+      "claude",
+      "gpt"
+    ],
+    "reconstruction": [
+      "claude",
+      "gpt"
+    ],
+    "redteam": "claude",
+    "synthese": "gpt",
+    "audit": "claude",
+    "revision": "gpt"
+  },
+  "reglagesParRole": {
+    "cadrage_critique": {
+      "web": false,
+      "timeoutSec": 600
+    },
+    "analyse": {
+      "web": true,
+      "timeoutSec": 1500,
+      "effort": "high"
+    },
+    "confrontation": {
+      "web": true,
+      "timeoutSec": 1200
+    },
+    "reconstruction": {
+      "web": true,
+      "timeoutSec": 1200
+    },
+    "contre_recherche": {
+      "web": true,
+      "timeoutSec": 1200
+    },
+    "redteam": {
+      "web": true,
+      "timeoutSec": 1200
+    },
+    "synthese": {
+      "web": false,
+      "timeoutSec": 1200,
+      "effort": "high"
+    },
+    "audit": {
+      "web": false,
+      "timeoutSec": 900
+    },
+    "revision": {
+      "web": false,
+      "timeoutSec": 1200,
+      "effort": "high"
+    }
+  },
+  "modes": {
+    "quick": {
+      "description": "analyse indépendante, vérification des sources, confrontation ciblée sur les affirmations porteuses, synthèse",
+      "etapes": [
+        "analyse",
+        "verification",
+        "confrontation",
+        "verification",
+        "notation",
+        "synthese",
+        "rapport"
+      ],
+      "confrontationCiblee": true,
+      "maxAppels": 6,
+      "maxTentatives": 10
+    },
+    "standard": {
+      "description": "analyse, vérification, confrontation, reconstruction, Red Team, synthèse auditée",
+      "etapes": [
+        "analyse",
+        "verification",
+        "confrontation",
+        "verification",
+        "reconstruction",
+        "verification",
+        "redteam",
+        "verification",
+        "notation",
+        "synthese",
+        "audit",
+        "revision",
+        "rapport"
+      ],
+      "confrontationCiblee": false,
+      "maxAppels": 12,
+      "maxTentatives": 16
+    },
+    "deep": {
+      "description": "comme standard, avec un second cycle confrontation/reconstruction (sauté si le premier n'a rien changé) et une réponse des auteurs à la Red Team",
+      "etapes": [
+        "analyse",
+        "verification",
+        "confrontation",
+        "verification",
+        "reconstruction",
+        "verification",
+        "confrontation",
+        "verification",
+        "reconstruction",
+        "verification",
+        "redteam",
+        "verification",
+        "reconstruction",
+        "verification",
+        "notation",
+        "synthese",
+        "audit",
+        "revision",
+        "rapport"
+      ],
+      "confrontationCiblee": false,
+      "maxAppels": 20,
+      "maxTentatives": 24
+    }
+  },
+  "limites": {
+    "maxEchecsParExecution": 4,
+    "maxPromptChars": 120000,
+    "maxCharsAnalyseOriginaleDansSynthese": 15000,
+    "maxSourcesVerifieesParEtape": 40,
+    "sortie": {
+      "maxElementsParListe": 40,
+      "maxSourcesParElement": 8,
+      "maxCaracteresParTexte": 6000,
+      "champsLongs": [
+        "analyse",
+        "dossier"
+      ],
+      "maxCaracteresTexteLong": 60000
+    }
+  },
+  "sources": {
+    "verifier": true,
+    "timeoutSec": 15,
+    "concurrence": 4,
+    "maxOctets": 3000000,
+    "maxRedirections": 5,
+    "portsAutorises": [
+      80,
+      443
+    ]
+  },
+  "notation": {
+    "statut": "VALEURS PROVISOIRES ET EXPÉRIMENTALES (POC), NON CALIBRÉES : ce ne sont pas des probabilités",
+    "base": {
+      "scientifique": 90,
+      "institutionnel": 85,
+      "primaire": 85,
+      "specialisee": 70,
+      "presse": 65,
+      "commercial": 50,
+      "blog": 45,
+      "forum": 35,
+      "inconnu": 40
+    },
+    "plafonds": {
+      "sansSource": 35,
+      "deductionSansSource": 70,
+      "extraitApprox": 70,
+      "extraitAbsent": 45,
+      "obstacleTechnique": 60,
+      "sourceInaccessible": 30,
+      "typeNonConfirme": 70,
+      "origineUnique": 75,
+      "origineUniqueAutorite": 85,
+      "premisseInvalide": 35,
+      "refutationOuverte": 30
+    },
+    "penalites": {
+      "affaiblissementOuvert": 15,
+      "objectionNonDemontree": 0
+    },
+    "global": {
+      "ecartMaxAuMaillonFaible": 20
+    }
+  },
+  "v3": {
+    "_note": "DUEL V3 options. Steps 1 (separate measurements) and 2 (deduplication) are always active.",
+    "cache": {
+      "enabled": true,
+      "dossier": "cache",
+      "ttlJours": 7
+    },
+    "perplexitySearch": {
+      "enabled": false,
+      "maxRequetesParDuel": 0,
+      "cleEnv": "PERPLEXITY_API_KEY"
+    },
+    "anonymisation": {
+      "enabled": false,
+      "_note": "contributions et objections présentées sans le nom des auteurs (« toi » / « Participant-X »), dans un ordre aléatoire reproductible"
+    },
+    "evaluation": {
+      "enabled": false,
+      "maxCharsParReponse": 8000,
+      "ecartContradiction": 3,
+      "_note": "évaluation structurée (5 critères 0-5 + commentaire) des réponses anonymisées, SANS classement agrégé : evaluations.json et section du rapport. Indépendante de anonymisation ; implicite si classement.enabled"
+    },
+    "classement": {
+      "enabled": false,
+      "maxCharsParReponse": 8000,
+      "ecartContradiction": 3,
+      "_note": "évaluation structurée (classement + 5 critères 0-5) des réponses anonymisées, jointe à la confrontation du premier cycle : aucun appel ajouté"
+    },
+    "dossierPreuves": {
+      "enabled": false,
+      "_note": "étape 4 : preuves.json et registre compact dans confrontation, contre-recherche, Red Team et synthèse"
+    },
+    "contreRecherche": {
+      "enabled": false,
+      "modes": [
+        "standard",
+        "deep"
+      ],
+      "budgetRecherches": 2,
+      "_note": "étape 7 : +1 appel par participant, plafonds relevés d'autant"
+    }
+  },
+  "v4": {
+    "fournisseurs": {
+      "priorite_recherche": [
+        "recherche-locale",
+        "recherche"
+      ],
+      "categories_autorisees": [
+        "local",
+        "gratuit",
+        "abonnement"
+      ],
+      "_note": "sélection automatique de la 3e IA : ordre de priorité ; une IA api_payant n'est jamais choisie automatiquement (ajouter api_payant à categories_autorisees ou la nommer explicitement)"
+    },
+    "_note": "DUEL V4: simple, verif, normal and complexe modes. The quick/standard/deep modes above are unchanged.",
+    "concurrence": 3,
+    "reglagesParRole": {
+      "v4_reponse": {
+        "timeoutSec": 600
+      },
+      "v4_synthese_simple": {
+        "timeoutSec": 600
+      },
+      "v4_synthese_normale": {
+        "timeoutSec": 600
+      },
+      "v4_verif_recherche": {
+        "timeoutSec": 900
+      },
+      "v4_verif_verdict": {
+        "timeoutSec": 900
+      },
+      "v4_critique_eval": {
+        "timeoutSec": 600
+      },
+      "v4_arbitrage": {
+        "timeoutSec": 600
+      }
+    },
+    "modes": {
+      "simple": {
+        "participants": {
+          "a": "gpt",
+          "b": "claude",
+          "synthese": "gpt"
+        },
+        "maxAppels": 5,
+        "maxRetries": 1
+      },
+      "verif": {
+        "participants": {
+          "recherche": "gpt",
+          "verdict": "claude"
+        },
+        "maxAppels": 3,
+        "maxRetries": 1
+      },
+      "normal": {
+        "participants": {
+          "a": "gpt",
+          "b": "claude",
+          "synthese": "gpt",
+          "recherche": "auto"
+        },
+        "maxAppels": 6,
+        "maxRetries": 1,
+        "web": {
+          "a": false,
+          "b": false
+        }
+      },
+      "complexe": {
+        "participants": {
+          "a": "gpt",
+          "b": "claude",
+          "arbitre": "gpt",
+          "recherche": "auto"
+        },
+        "maxAppels": 9,
+        "maxRetries": 1,
+        "rounds": {
+          "critique": 1
+        },
+        "ecartContradiction": 2
+      }
+    },
+    "recherche": {
+      "_note": "Coordinated research: disabled by default.",
+      "enabled": false,
+      "profil": "light",
+      "coordinateur": {
+        "defaut": "claude",
+        "secours": [
+          "gpt"
+        ]
+      },
+      "chercheurs": [
+        "claude",
+        "gpt",
+        "recherche-locale"
+      ],
+      "relecteurs": [
+        "gpt",
+        "claude"
+      ],
+      "categories_autorisees": [
+        "local",
+        "gratuit",
+        "abonnement"
+      ],
+      "limites": {}
+    },
+    "finops": {
+      "_note": "transport: null = local ledger only. budgets.api_payant: null = no paid call allowed.",
+      "transport": null,
+      "budgets": {
+        "api_payant": null,
+        "quotas": {}
+      },
+      "tarifs": {}
+    }
+  },
+  "garde": {
+    "motifsSupplementaires": []
+  }
+}

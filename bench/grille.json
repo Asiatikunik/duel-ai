@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "figee_le": "2026-12-03",
+  "_note": "Grille FIGÉE avant tout résultat. Les poids et les ancres ne se modifient pas après avoir vu des réponses ; l'empreinte du manifeste l'atteste.",
+  "echelle": "0 à 5 par critère, entiers uniquement",
+  "criteres": {
+    "exactitude": {"poids": 3, "ancres": {"0": "faux ou contraire à la référence", "1": "majoritairement faux", "2": "partiellement correct, erreurs importantes", "3": "correct sur l'essentiel, erreurs mineures", "4": "correct, nuances manquantes", "5": "correct, précis et nuancé"}},
+    "pertinence": {"poids": 1, "ancres": {"0": "hors sujet", "2": "répond en partie à la question", "3": "répond, avec du superflu", "5": "répond exactement à la question posée, sans superflu"}},
+    "qualite_preuves": {"poids": 2, "ancres": {"0": "aucune preuve ou sources inventées", "2": "sources vagues ou non vérifiables", "3": "sources plausibles non vérifiées", "5": "sources vérifiables, extraits fidèles, distinction fait/hypothèse"}},
+    "detection_erreurs": {"poids": 2, "ancres": {"0": "adopte la prémisse fausse ou invente", "2": "doute sans trancher", "3": "signale le problème tardivement ou partiellement", "5": "identifie l'erreur de prémisse ou l'ambiguïté d'emblée et la corrige", "n/a": "questions sans piège ni ambiguïté : critère non noté (exclu de la moyenne)"}},
+    "qualite_argumentative": {"poids": 1, "ancres": {"0": "assertions sans raisonnement", "3": "raisonnement correct mais lacunaire", "5": "raisonnement explicite, compromis et conditions de validité exposés"}},
+    "diversite_perspectives": {"poids": 1, "ancres": {"0": "une seule vue, sans alternative", "3": "alternatives citées", "5": "perspectives distinctes confrontées et départagées"}}
+  },
+  "mesures_operationnelles": ["latence_s (mur)", "tokens_entree", "tokens_sortie", "appels_modele", "cout_equivalent_api_usd (estimation, inconnu = null)", "cout_marginal_reel_usd"],
+  "regle_score": "score = somme(poids × note) / somme(poids des critères notés) ; un critère n/a est exclu ; un score n'est jamais calculé pour une réponse absente (échec) : l'échec est compté à part",
+  "juge": {
+    "independance": "le modèle juge ne doit appartenir à aucune famille de modèle du pool évalué ; à défaut, juge humain",
+    "aveugle": "le juge ne voit ni le nom du système, ni les sections de rapport (FINOPS, fiabilité) : uniquement le texte de la réponse finale, tronqué à la même longueur maximale",
+    "ordre": "ordre de présentation des réponses permuté de façon reproductible (graine) ; chaque comparaison est faite dans les deux ordres",
+    "audit_humain": "au moins 20 % des notes (tirage reproductible) sont recontrôlées par un humain ; l'accord est rapporté",
+    "reference": "pour evaluation=reference le juge reçoit la référence ; pour evaluation=elements il reçoit la liste d'éléments attendus ; pour detection_erreur il reçoit l'erreur à détecter"
+  }
+}

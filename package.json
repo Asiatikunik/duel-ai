@@ -1,0 +1,16 @@
+{
+  "name": "duel",
+  "version": "0.1.0-alpha",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "Local multi-AI orchestrator: models propose, deterministic code decides",
+  "scripts": {
+    "test": "node --import ./tests/garde-reseau.mjs --test tests/*.test.mjs",
+    "demo": "node duel.mjs ask --mode=complexe --degrade --question=\"Is a binary search tree always balanced?\" --simulate",
+    "demo:research": "node bench/recherche.mjs --simulate"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

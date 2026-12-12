@@ -1,0 +1,29 @@
+{
+  "_note": "Example WITHOUT secrets of settings to merge into config.json. No API key ever goes into a configuration file. No live adapter is distributed in this release.",
+  "v4": {
+    "finops": {
+      "transport": {
+        "type": "commande",
+        "cmd": [
+          "<your-usage-collector>",
+          "ingest"
+        ],
+        "timeoutMs": 60000
+      },
+      "budgets": {
+        "api_payant": {
+          "max_usd_jour": 0.5,
+          "max_usd_mois": 5
+        },
+        "quotas": {
+          "gpt": {
+            "max_appels_jour": 40
+          },
+          "claude": {
+            "max_appels_jour": 40
+          }
+        }
+      }
+    }
+  }
+}

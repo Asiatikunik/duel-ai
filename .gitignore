@@ -1,0 +1,24 @@
+# Exécutions : exclues par défaut (questions et réponses potentiellement personnelles)
+runs/*
+!runs/.gitkeep
+# Dossiers de travail des agents (copies temporaires)
+runs/*/ws/
+
+# Cache documentaire V3 (pages web lues : données non fiables, jamais versionnées)
+cache/
+
+# Fichiers temporaires, archives, secrets
+*.tmp-*
+*.zip
+archives/
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+runner-data/
+
+# DUEL V4 : registre local des mesures FINOPS (consommation personnelle, jamais versionné)
+/finops/
